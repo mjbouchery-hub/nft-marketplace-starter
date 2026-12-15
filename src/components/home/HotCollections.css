@@ -1,0 +1,101 @@
+.hot-collections-carousel {
+  position: relative;
+}
+
+.hot-collections-controls button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
+  background: #fff;
+  color: #222;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.hot-collections-controls button:first-child {
+  left: 0;
+}
+
+.hot-collections-controls button:last-child {
+  right: 0;
+}
+
+.hot-collections-controls button:hover {
+  background-color: #8364e2;
+  color: #fff;
+}
+
+.hot-collections-controls button:focus-visible {
+  outline: 2px solid #8364e2;
+  outline-offset: 3px;
+}
+
+.hot-collections-error {
+  text-align: center;
+  padding: 24px;
+  color: #555;
+}
+
+/* Hot Collections skeleton loading */
+
+.skeleton-card {
+  padding-bottom: 24px;
+}
+
+.skeleton-card .skeleton {
+  background-color: #e5e7eb;
+  animation: hot-collections-pulse 1.5s ease-in-out infinite;
+}
+
+.skeleton-card .skeleton-image {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 8px 8px 0 0;
+}
+
+.skeleton-card .skeleton-avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  margin: 24px auto 12px;
+}
+
+.skeleton-card .skeleton-title {
+  width: 55%;
+  height: 16px;
+  border-radius: 4px;
+  margin: 0 auto 8px;
+}
+
+.skeleton-card .skeleton-code {
+  width: 30%;
+  height: 12px;
+  border-radius: 4px;
+  margin: 0 auto;
+}
+
+@keyframes hot-collections-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-card .skeleton {
+    animation: none;
+  }
+}
