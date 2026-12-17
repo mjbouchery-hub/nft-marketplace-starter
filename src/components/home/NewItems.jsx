@@ -5,25 +5,7 @@ import { useKeenSlider } from "keen-slider/react";
 import "keen-slider/keen-slider.min.css";
 import "./NewItems.css";
 import Countdown from "./Countdown";
-
-const NewItemSkeleton = () => {
-  return (
-    <div className="nft__item new-item-skeleton" aria-hidden="true">
-      <div className="new-item-skeleton-header">
-        <div className="skeleton skeleton-avatar"></div>
-        <div className="skeleton skeleton-countdown"></div>
-      </div>
-
-      <div className="skeleton skeleton-image"></div>
-      <div className="skeleton skeleton-title"></div>
-
-      <div className="new-item-skeleton-footer">
-        <div className="skeleton skeleton-price"></div>
-        <div className="skeleton skeleton-likes"></div>
-      </div>
-    </div>
-  );
-};
+import NftCardSkeleton from "../NftCardSkeleton";
 
 const NewItems = () => {
   const [items, setItems] = useState([]);
@@ -104,7 +86,7 @@ const NewItems = () => {
                       className="keen-slider__slide"
                       key={`skeleton-${index}`}
                     >
-                      <NewItemSkeleton />
+                      <NftCardSkeleton />
                     </div>
                   ))
                 : items.map((item) => (
