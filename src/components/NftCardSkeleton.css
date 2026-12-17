@@ -1,0 +1,72 @@
+/* New Items skeleton loading */
+
+.new-item-skeleton .skeleton {
+  background-color: #e5e7eb;
+  animation: new-items-pulse 1.5s ease-in-out infinite;
+}
+
+.new-item-skeleton-header,
+.new-item-skeleton-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.new-item-skeleton-header {
+  margin-bottom: 12px;
+}
+
+.new-item-skeleton .skeleton-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+.new-item-skeleton .skeleton-countdown {
+  width: 45%;
+  height: 24px;
+  border-radius: 20px;
+}
+
+.new-item-skeleton .skeleton-image {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 6px;
+  margin-bottom: 24px;
+}
+
+.new-item-skeleton .skeleton-title {
+  width: 60%;
+  height: 16px;
+  border-radius: 4px;
+  margin-bottom: 12px;
+}
+
+.new-item-skeleton .skeleton-price {
+  width: 35%;
+  height: 12px;
+  border-radius: 4px;
+}
+
+.new-item-skeleton .skeleton-likes {
+  width: 15%;
+  height: 12px;
+  border-radius: 4px;
+}
+
+@keyframes new-items-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .new-item-skeleton .skeleton {
+    animation: none;
+  }
+}
