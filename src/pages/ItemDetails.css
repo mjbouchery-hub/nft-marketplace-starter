@@ -1,0 +1,103 @@
+/* Item Details skeleton loading */
+
+.item-details-skeleton {
+  background-color: #e5e7eb;
+  border-radius: 6px;
+  animation: item-details-pulse 1.5s ease-in-out infinite;
+}
+
+.item-details-skeleton-image {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+}
+
+.item-details-skeleton-title {
+  width: 75%;
+  height: 36px;
+  margin-bottom: 20px;
+}
+
+.item-details-skeleton-counts {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.item-details-skeleton-count {
+  width: 80px;
+  height: 32px;
+}
+
+.item-details-skeleton-description {
+  width: 100%;
+  height: 16px;
+  margin-bottom: 12px;
+}
+
+.item-details-skeleton-description-short {
+  width: 65%;
+}
+
+.item-details-skeleton-label {
+  width: 70px;
+  height: 16px;
+  margin-top: 24px;
+  margin-bottom: 16px;
+}
+
+.item-details-skeleton-author {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.item-details-skeleton-avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.item-details-skeleton-name {
+  width: 140px;
+  max-width: 60%;
+  height: 20px;
+}
+
+.item-details-skeleton-price {
+  width: 100px;
+  height: 32px;
+}
+
+.item-details-loading-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@keyframes item-details-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@media (max-width: 767px) {
+  .item-details-skeleton-image {
+    margin-bottom: 30px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .item-details-skeleton {
+    animation: none;
+  }
+}
