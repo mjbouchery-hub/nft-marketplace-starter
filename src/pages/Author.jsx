@@ -5,6 +5,7 @@ import AuthorItems from "../components/author/AuthorItems";
 import { useParams } from "react-router-dom";
 import "./Author.css";
 import NftCardSkeleton from "../components/NftCardSkeleton";
+import AOS from "aos";
 
 const Author = () => {
   const { authorId } = useParams();
@@ -58,6 +59,12 @@ const Author = () => {
 
     return () => controller.abort();
   }, [authorId]);
+
+  useEffect(() => {
+    if (!loading && !error && author) {
+      AOS.refreshHard();
+    }
+  }, [author, loading, error]);
 
   const handleFollow = () => {
     setIsFollowing((prev) => !prev);
@@ -135,7 +142,7 @@ const Author = () => {
                 <>
                   <div className="col-md-12">
                     <div className="d_profile de-flex">
-                      <div className="de-flex-col">
+                      <div className="de-flex-col" data-aos="fade-up">
                         <div className="profile_avatar">
                           <img
                             src={author.authorImage}
@@ -171,7 +178,11 @@ const Author = () => {
                           </div>
                         </div>
                       </div>
-                      <div className="profile_follow de-flex">
+                      <div
+                        className="profile_follow de-flex"
+                        data-aos="fade"
+                        data-aos-delay="150"
+                      >
                         <div className="de-flex-col">
                           <div className="profile_follower">
                             {author.followers + (isFollowing ? 1 : 0)} followers

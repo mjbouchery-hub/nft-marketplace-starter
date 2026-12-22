@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import Countdown from "../home/Countdown";
 import NftCardSkeleton from "../NftCardSkeleton";
 import "./ExploreItems.css";
+import AOS from "aos";
 
 const ExploreItems = () => {
   const [nfts, setNfts] = useState([]);
@@ -57,6 +58,12 @@ const ExploreItems = () => {
     return () => controller.abort();
   }, [filter]);
 
+  useEffect(() => {
+    if (!loading && !error) {
+      AOS.refreshHard();
+    }
+  }, [nfts, visibleCount, loading, error]);
+
   const handleLoadMore = () => {
     setVisibleCount((prevCount) => prevCount + 4);
   };
@@ -102,11 +109,13 @@ const ExploreItems = () => {
             </div>
           ))
         : !error &&
-          nfts.slice(0, visibleCount).map((nft) => (
+          nfts.slice(0, visibleCount).map((nft, index) => (
             <div
               key={nft.id}
               className="d-item col-lg-3 col-md-6 col-sm-6 col-xs-12"
               style={{ display: "block", backgroundSize: "cover" }}
+              data-aos="fade-up"
+              data-aos-delay={(index % 4) * 100}
             >
               <div className="nft__item">
                 <div className="author_list_pp">
