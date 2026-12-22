@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { useKeenSlider } from "keen-slider/react";
 import "keen-slider/keen-slider.min.css";
 import "./HotCollections.css";
+import AOS from "aos";
 
 const HotCollectionSkeleton = () => {
   return (
@@ -61,6 +62,10 @@ const HotCollections = () => {
 
   useEffect(() => {
     instanceRef.current?.update();
+
+    if (!loading) {
+      AOS.refreshHard();
+    }
   }, [collections, loading, instanceRef]);
 
   return (
@@ -68,7 +73,7 @@ const HotCollections = () => {
       <div className="container">
         <div className="row">
           <div className="col-lg-12">
-            <div className="text-center">
+            <div className="text-center" data-aos="fade-up">
               <h2>Hot Collections</h2>
               <div className="small-border bg-color-2"></div>
             </div>
@@ -78,7 +83,12 @@ const HotCollections = () => {
               {error}
             </p>
           )}
-          <div className="hot-collections-carousel">
+          <div
+            className="hot-collections-carousel"
+            data-aos={!loading && !error ? "fade" : undefined}
+            data-aos-delay="100"
+            data-aos-duration="1500"
+          >
             <div
               key={loading ? "loading" : "loaded"}
               ref={sliderRef}

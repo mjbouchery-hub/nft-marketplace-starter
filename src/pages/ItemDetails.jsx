@@ -3,6 +3,7 @@ import axios from "axios";
 import EthImage from "../images/ethereum.svg";
 import { Link, useParams } from "react-router-dom";
 import "./ItemDetails.css";
+import AOS from "aos";
 
 const ItemDetails = () => {
   const { nftId } = useParams();
@@ -55,6 +56,12 @@ const ItemDetails = () => {
 
     return () => controller.abort();
   }, [nftId]);
+
+  useEffect(() => {
+    if (!loading && !error && nft) {
+      AOS.refreshHard();
+    }
+  }, [nft, loading, error]);
 
   return (
     <div id="wrapper">
@@ -115,14 +122,22 @@ const ItemDetails = () => {
                 </p>
               ) : (
                 <>
-                  <div className="col-md-6 text-center">
+                  <div
+                    className="col-md-6 text-center"
+                    data-aos="fade-up"
+                    data-aos-duration="1500"
+                  >
                     <img
                       src={nft.nftImage}
                       className="img-fluid img-rounded mb-sm-30 nft-image"
                       alt={nft.title}
                     />
                   </div>
-                  <div className="col-md-6">
+                  <div
+                    className="col-md-6"
+                    data-aos="fade-up"
+                    data-aos-delay="200"
+                  >
                     <div className="item_info">
                       <h2>
                         {nft.title} #{nft.tag}

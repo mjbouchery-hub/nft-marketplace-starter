@@ -6,6 +6,7 @@ import "keen-slider/keen-slider.min.css";
 import "./NewItems.css";
 import Countdown from "./Countdown";
 import NftCardSkeleton from "../NftCardSkeleton";
+import AOS from "aos";
 
 const NewItems = () => {
   const [items, setItems] = useState([]);
@@ -51,6 +52,10 @@ const NewItems = () => {
 
   useEffect(() => {
     instanceRef.current?.update();
+
+    if (!loading) {
+      AOS.refreshHard();
+    }
   }, [items, loading, instanceRef]);
 
   return (
@@ -58,7 +63,7 @@ const NewItems = () => {
       <div className="container">
         <div className="row">
           <div className="col-lg-12">
-            <div className="text-center">
+            <div className="text-center" data-aos="fade-up">
               <h2>New Items</h2>
               <div className="small-border bg-color-2"></div>
             </div>
@@ -74,7 +79,11 @@ const NewItems = () => {
               {error}
             </p>
           )}
-          <div className="new-items-carousel">
+          <div
+            className="new-items-carousel"
+            data-aos={!loading && !error ? "fade" : undefined}
+            data-aos-delay="100"
+          >
             <div
               key={loading ? "loading" : "loaded"}
               ref={sliderRef}

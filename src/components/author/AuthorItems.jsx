@@ -14,12 +14,21 @@ const AuthorItems = ({ items, authorImage, authorName, authorId }) => {
     <div className="de_tab_content">
       <div className="tab-1">
         <div className="row">
-          {items.map((nft) => (
-            <div className="col-lg-3 col-md-6 col-sm-6 col-xs-12" key={nft.id}>
+          {items.map((nft, index) => (
+            <div
+              className="col-lg-3 col-md-6 col-sm-6 col-xs-12"
+              key={nft.id}
+              data-aos="fade-up"
+              data-aos-delay={(index % 4) * 100}
+            >
               <div className="nft__item">
                 <div className="author_list_pp">
                   <Link to={`/author/${authorId}`}>
-                    <img className="lazy" src={authorImage} alt={`Author of ${nft.title}: ${authorName}`} />
+                    <img
+                      className="lazy"
+                      src={authorImage}
+                      alt={`Author of ${nft.title}: ${authorName}`}
+                    />
                     <i className="fa fa-check"></i>
                   </Link>
                 </div>
