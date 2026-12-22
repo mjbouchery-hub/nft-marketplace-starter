@@ -1,70 +1,107 @@
-# Getting Started with Create React App
+# Ultraverse NFT Marketplace
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A dynamic, responsive NFT marketplace frontend developed
+as part of the Frontend Simplified Virtual Internship.
 
-## Available Scripts
+## Project Overview
 
-In the project directory, you can run:
+Ultraverse transforms a static React starter project into
+an API-driven marketplace experience featuring dynamic NFT
+listings, author profiles, item details, loading states,
+interactive components, and scroll animations.
 
-### `npm start`
+## Features
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- API-driven Hot Collections carousel
+- Dynamic New Items carousel with live countdown timers
+- Dynamic Top Sellers
+- NFT exploration with sorting and progressive loading
+- Dynamic author profiles
+- Follow and unfollow interactions
+- Wallet address copying
+- Dynamic NFT item details
+- Owner and creator profile navigation
+- Skeleton loading states
+- API error handling
+- Responsive layouts
+- AOS scroll animations
+- Reduced-motion accessibility support
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Technologies Used
 
-### `npm test`
+- React 17
+- JavaScript (ES6+)
+- HTML5
+- CSS3
+- React Router v6
+- Axios
+- Keen Slider
+- Animate on Scroll (AOS)
+- Create React App
+- Git and GitHub
+- Vercel
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Application Routes
 
-### `npm run build`
+| Route | Description |
+|---|---|
+| `/` | Marketplace homepage |
+| `/explore` | Browse and sort NFTs |
+| `/author/:authorId` | Dynamic author profile |
+| `/item-details/:nftId` | Dynamic NFT details |
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Running Locally
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Tested with Node.js 24 and npm 11.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Install dependencies:
 
-### `npm run eject`
+```bash
+npm ci
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+Start the development server:
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+```bash
+npm start
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+Visit http://localhost:3000 in your browser.
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## Production Build
 
-## Learn More
+```bash
+npm run build
+```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+The optimized production files are generated in the
+`build` directory.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## Deployment
 
-### Code Splitting
+Configured for Vercel with client-side routing support
+through `vercel.json`.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+## Dependency Maintenance
 
-### Analyzing the Bundle Size
+Removed the unused Firebase dependency and applied
+compatible dependency updates.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+The dependency audit reduced reported vulnerabilities
+from 101 to 38. Remaining advisories require further
+review and were not addressed through forced or breaking
+dependency upgrades.
 
-### Making a Progressive Web App
+## Project Scope
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+This is an educational frontend marketplace demonstration.
+Real cryptocurrency transactions, blockchain integration,
+wallet authentication, and social sharing functionality
+are outside the implemented scope.
 
-### Advanced Configuration
+## Acknowledgments
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+Developed as part of the Frontend Simplified Virtual
+Internship using the provided starter project and APIs.
 
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Image attribution is available in `image-credits.txt`.
